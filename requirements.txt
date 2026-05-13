@@ -1,0 +1,9 @@
+# Extra Python deps for custom addons in this customer repo.
+# Odoo core deps come from the base Odoo install — only add what your
+# addons import that isn't already pulled in.
+
+# Example libs commonly needed for HR/payroll/report addons:
+# xlsxwriter>=3.1
+# openpyxl>=3.1
+# python-dateutil>=2.8
+# requests>=2.31

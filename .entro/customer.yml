@@ -1,0 +1,12 @@
+# Entro customer metadata — populated by `entro onboard`, used by BA/PM/Dev
+# agents to load context when they enter this repo.
+#
+# Keep values authoritative here; downstream code looks them up at runtime.
+
+slug: __CUSTOMER_SLUG__              # short kebab-case id (matches Customer.slug in orchestrator DB)
+name: __CUSTOMER_NAME__              # human-readable name
+odoo_version: __ODOO_VERSION__       # 16 | 17 | 18 (...)
+odoo_edition: __ODOO_EDITION__       # Community | Enterprise
+slack_channel_id: __SLACK_CHANNEL__  # Cxxxxxxxxxx — bridge routes messages from here to this customer
+staging_url: __STAGING_URL__         # https://{slug}-dev.entrosoft.org (or wherever)
+template_version: __TEMPLATE_VERSION__  # tag of entro-customer-template this repo was scaffolded from
