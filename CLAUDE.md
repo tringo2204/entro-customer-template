@@ -12,7 +12,7 @@ You are inside the __CUSTOMER_SLUG__ customer repo (Odoo __ODOO_VERSION__ __ODOO
 ## Conventions
 
 - Each new feature → own module under `addons/{module_name}/`, depends on standard Odoo addons via `__manifest__.py`
-- One Dev task → one commit on `dev` branch (skip PRs for dev/staging; prod merge requires human review)
+- One Dev task → one branch `feat/T-<task_id>-<slug>` → one PR. This holds for `dev`/staging too: the PR is where the Reviewer subagent and CI report, so a direct commit skips both
 - Tests live in `addons/{module}/tests/`, run via `pytest` or `odoo-bin --test-tags`
 - Vietnamese OK for user-facing strings (`name`, `description` of records); code identifiers + docstrings in English
 
@@ -25,17 +25,23 @@ You are inside the __CUSTOMER_SLUG__ customer repo (Odoo __ODOO_VERSION__ __ODOO
 ## Deploy flow
 
 ```
-git checkout dev
+git checkout -b feat/T-<task_id>-<slug> dev
 # make changes
 git commit -m "feat: ..."
-git push origin dev
-# → GH Actions deploy-dev.yml fires → SSH staging → git pull → restart Odoo
+git push origin feat/T-<task_id>-<slug>
+# open a PR into dev → Reviewer + CI run on it
+# a human merges the PR → GH Actions deploy-dev.yml fires
+#   → SSH staging → git pull → restart Odoo
 ```
 
-For prod: human merges `dev` → `main` after review; CI-prod deploys main.
+For prod: a human merges `dev` → `main` after review; CI-prod deploys main.
+Nothing in this repo merges into `main` on your behalf.
 
 ## Out of scope for Claude
 
-- Do NOT touch `prod` env directly
-- Do NOT commit secrets (`.env`, credentials)
-- Do NOT modify `.github/workflows/*` without explicit human request
+- Reaching the prod server any way other than `mcp__entro__ssh_prod`, which
+  gates the command, checks the admin allowlist and writes the audit trail.
+  Read-only inspection through that tool is fine and expected; writes there
+  need an admin.
+- Committing secrets (`.env`, credentials)
+- Modifying `.github/workflows/*` without an explicit human request
